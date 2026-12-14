@@ -31,6 +31,11 @@ function checkGate(text: string): void {
   if (text.includes('\n')) {
     throw new Error('Excuse must be a single line.');
   }
+  // Revision after kit check: the remedy is what saves the speaker, so
+  // fail loudly if an edit ever drops the concrete delivery promise.
+  if (!text.includes("you'll have it tonight")) {
+    throw new Error('Excuse must keep its concrete remedy: delivery tonight.');
+  }
 }
 
 const excuse = buildExcuse(BEATS);
